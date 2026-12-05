@@ -1,0 +1,14 @@
+# Local database
+*.duckdb
+*.wal
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Environment
+.env
+
+# data
+*.csv
