@@ -3,7 +3,7 @@ from pathlib import Path
 import duckdb
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
-DB_PATH = PROJECT_DIR / "ecommerce.duckdb"
+DB_PATH = PROJECT_DIR / "data" / "warehouse" / "ecommerce.duckdb"
 
 conn = duckdb.connect(str(DB_PATH), read_only=True)
 

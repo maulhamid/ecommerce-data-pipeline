@@ -1,14 +1,19 @@
-# Local database
-*.duckdb
-*.wal
-
 # Python
-.venv/
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
 
 # Environment
 .env
 
-# data
-*.csv
+# Raw data
+data/raw/*
+
+# DuckDB
+data/warehouse/*.duckdb
+data/warehouse/*.wal
+
+# dbt
+target/
+dbt_packages/
+logs/
