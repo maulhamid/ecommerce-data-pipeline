@@ -1,0 +1,215 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Cleaned customer data from the Olist raw source."
+    columns:
+      - name: customer_id
+        description: "Identifier for each customer record."
+      - name: customer_unique_id
+        description: "Identifier representing a unique customer."
+      - name: customer_zip_code_prefix
+        description: "Customer postal code prefix stored as text."
+      - name: customer_city
+        description: "Customer city, trimmed and converted to lowercase."
+      - name: customer_state
+        description: "Customer state code, trimmed and converted to uppercase."
+
+  - name: stg_geolocation
+    description: "Cleaned geographic coordinates mapped to postal code prefixes."
+    columns:
+      - name: geolocation_zip_code_prefix
+        description: "Postal code prefix associated with the location."
+      - name: latitude
+        description: "Geographic latitude coordinate."
+      - name: longitude
+        description: "Geographic longitude coordinate."
+      - name: city
+        description: "City name, trimmed and converted to lowercase."
+      - name: state
+        description: "State code, trimmed and converted to uppercase."
+
+  - name: stg_order_items
+    description: "Cleaned item-level records for each order."
+    columns:
+      - name: order_id
+        description: "Identifier of the parent order."
+      - name: order_item_id
+        description: "Sequential item number within an order."
+      - name: product_id
+        description: "Identifier of the purchased product."
+      - name: seller_id
+        description: "Identifier of the seller."
+      - name: shipping_limit_date
+        description: "Seller shipping deadline for the item."
+      - name: price
+        description: "Product price, cast to decimal with two fractional digits."
+      - name: freight_value
+        description: "Freight charge, cast to decimal with two fractional digits."
+
+  - name: stg_order_payments
+    description: "Cleaned payment records associated with orders."
+    columns:
+      - name: order_id
+        description: "Identifier of the order."
+      - name: payment_sequential
+        description: "Sequential number of the payment within an order."
+      - name: payment_type
+        description: "Payment method, trimmed and converted to lowercase."
+      - name: payment_installments
+        description: "Number of payment installments."
+      - name: payment_value
+        description: "Payment amount with two fractional digits."
+
+  - name: stg_order_reviews
+    description: "Cleaned customer review records associated with orders."
+    columns:
+      - name: review_id
+        description: "Identifier of the review."
+      - name: order_id
+        description: "Identifier of the reviewed order."
+      - name: review_score
+        description: "Customer review score."
+      - name: review_comment_title
+        description: "Review title, with blank strings converted to NULL."
+      - name: review_comment_message
+        description: "Review message, with blank strings converted to NULL."
+      - name: review_creation_date
+        description: "Timestamp when the review was created."
+      - name: review_answer_timestamp
+        description: "Timestamp when the review was answered."
+
+  - name: stg_orders
+    description: "Cleaned order records with standardized statuses and timestamps."
+    columns:
+      - name: order_id
+        description: "Unique identifier of the order."
+      - name: customer_id
+        description: "Identifier of the customer who placed the order."
+      - name: order_status
+        description: "Order status, trimmed and converted to lowercase."
+      - name: order_purchase_timestamp
+        description: "Timestamp when the order was placed."
+      - name: order_approved_at
+        description: "Timestamp when the order was approved."
+      - name: order_delivered_carrier_date
+        description: "Timestamp when the order was handed to the carrier."
+      - name: order_delivered_customer_date
+        description: "Timestamp when the order was delivered to the customer."
+      - name: order_estimated_delivery_date
+        description: "Estimated delivery timestamp."
+
+  - name: stg_product_category_name_translation
+    description: "Mapping between Portuguese and English product category names."
+    columns:
+      - name: product_category_name
+        description: "Original product category name."
+      - name: product_category_name_english
+        description: "Translated product category name in English."
+
+  - name: stg_products
+    description: "Cleaned product attributes and physical dimensions."
+    columns:
+      - name: product_id
+        description: "Unique identifier of the product."
+      - name: product_category_name
+        description: "Product category name, with blank strings converted to NULL."
+      - name: product_name_length
+        description: "Length of the product name."
+      - name: product_description_length
+        description: "Length of the product description."
+      - name: product_photos_qty
+        description: "Number of product photos."
+      - name: product_weight_g
+        description: "Product weight in grams."
+      - name: product_length_cm
+        description: "Product length in centimeters."
+      - name: product_height_cm
+        description: "Product height in centimeters."
+      - name: product_width_cm
+        description: "Product width in centimeters."
+
+  - name: stg_sellers
+    description: "Cleaned seller records with standardized geographic attributes."
+    columns:
+      - name: seller_id
+        description: "Unique identifier of the seller."
+      - name: seller_zip_code_prefix
+        description: "Seller postal code prefix stored as text."
+      - name: seller_city
+        description: "Seller city, trimmed and converted to lowercase."
+      - name: seller_state
+        description: "Seller state code, trimmed and converted to uppercase."
+
+  - name: int_order_items_enriched
+    description: >
+      Enriched order item records combining order, product,
+      category translation, and seller information.
+    columns:
+      - name: order_id
+        description: "Identifier of the parent order."
+      - name: order_item_id
+        description: "Sequential item number within the order."
+      - name: product_id
+        description: "Identifier of the purchased product."
+      - name: seller_id
+        description: "Identifier of the seller."
+      - name: shipping_limit_date
+        description: "Seller shipping deadline for the item."
+      - name: customer_id
+        description: "Identifier of the customer who placed the order."
+      - name: order_status
+        description: "Status of the parent order."
+      - name: order_purchase_timestamp
+        description: "Timestamp when the order was placed."
+      - name: order_delivered_customer_date
+        description: "Timestamp when the order was delivered to the customer."
+      - name: product_category_name
+        description: "Original product category name."
+      - name: product_category_name_english
+        description: "Translated product category name in English."
+      - name: product_weight_g
+        description: "Product weight in grams."
+      - name: seller_city
+        description: "Seller city."
+      - name: seller_state
+        description: "Seller state code."
+      - name: price
+        description: "Product price."
+      - name: freight_value
+        description: "Freight charge."
+      - name: total_item_value
+        description: "Product price plus freight charge."
+
+  - name: int_order_payments
+    description: >
+      Aggregated payment metrics at order level, including
+      payment count, total payment value, installments, and methods.
+    columns:
+      - name: order_id
+        description: "Identifier of the order."
+      - name: payment_count
+        description: "Number of payment records for the order."
+      - name: total_payment_value
+        description: "Sum of all payment values for the order."
+      - name: max_installments
+        description: "Maximum installment count across payment records."
+      - name: payment_methods
+        description: "Distinct payment methods used for the order."
+
+  - name: int_order_reviews
+    description: >
+      Aggregated customer review metrics at order level.
+    columns:
+      - name: order_id
+        description: "Identifier of the reviewed order."
+      - name: review_count
+        description: "Number of review records for the order."
+      - name: average_review_score
+        description: "Average review score for the order."
+      - name: min_review_score
+        description: "Lowest review score for the order."
+      - name: max_review_score
+        description: "Highest review score for the order."
+      - name: latest_review_date
+        description: "Latest review creation timestamp for the order."

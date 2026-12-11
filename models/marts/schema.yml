@@ -1,8 +1,23 @@
+
 version: 2
 
 models:
   - name: dim_customers
-    description: "Customer dimension table"
+    description: >
+      Customer dimension containing customer identifiers
+      and geographic information.
+    columns:
+      - name: customer_id
+        description: Unique identifier for each customer record.
+      - name: customer_unique_id
+        description: Identifier representing a unique customer across orders.
+      - name: customer_zip_code_prefix
+        description: First five digits of the customer's postal code.
+      - name: customer_city
+        description: Customer city.
+      - name: customer_state
+        description: Customer state.
+
     data_tests:
       - unique:
           arguments:
@@ -12,7 +27,31 @@ models:
             column_name: customer_id
 
   - name: dim_products
-    description: "Product dimension table"
+    description: >
+      Product dimension containing product attributes,
+      category information, and physical dimensions.
+    columns:
+      - name: product_id
+        description: Unique identifier for each product.
+      - name: product_category_name
+        description: Original product category name in Portuguese.
+      - name: product_category_name_english
+        description: English product category name, or unknown if unavailable.
+      - name: product_name_length
+        description: Character length of the product name.
+      - name: product_description_length
+        description: Character length of the product description.
+      - name: product_photos_qty
+        description: Number of product photos.
+      - name: product_weight_g
+        description: Product weight in grams.
+      - name: product_length_cm
+        description: Product length in centimeters.
+      - name: product_height_cm
+        description: Product height in centimeters.
+      - name: product_width_cm
+        description: Product width in centimeters.
+
     data_tests:
       - unique:
           arguments:
@@ -25,7 +64,19 @@ models:
             column_name: product_category_name_english
 
   - name: dim_sellers
-    description: "Seller dimension table"
+    description: >
+      Seller dimension containing seller identifiers
+      and geographic information.
+    columns:
+      - name: seller_id
+        description: Unique identifier for each seller.
+      - name: seller_zip_code_prefix
+        description: First five digits of the seller's postal code.
+      - name: seller_city
+        description: Seller city.
+      - name: seller_state
+        description: Seller state.
+
     data_tests:
       - unique:
           arguments:
@@ -35,7 +86,44 @@ models:
             column_name: seller_id
 
   - name: fct_orders
-    description: "Order fact table"
+    description: >
+      Order fact table with one row per order.
+      Includes order lifecycle timestamps, sales metrics,
+      payment information, and customer review metrics.
+    columns:
+      - name: order_id
+        description: Unique identifier for each order.
+      - name: customer_id
+        description: Customer who placed the order.
+      - name: order_status
+        description: Current status of the order.
+      - name: order_purchase_timestamp
+        description: Timestamp when the order was placed.
+      - name: order_approved_at
+        description: Timestamp when the payment was approved.
+      - name: order_delivered_carrier_date
+        description: Timestamp when the order was handed to the carrier.
+      - name: order_delivered_customer_date
+        description: Timestamp when the order was delivered to the customer.
+      - name: order_estimated_delivery_date
+        description: Estimated delivery date for the order.
+      - name: total_items
+        description: Total number of order items.
+      - name: total_sales
+        description: Sum of product prices before freight.
+      - name: total_freight
+        description: Sum of freight charges for the order.
+      - name: total_payment_value
+        description: Total payment value recorded for the order.
+      - name: payment_count
+        description: Number of payment records associated with the order.
+      - name: payment_methods
+        description: Payment methods associated with the order.
+      - name: average_review_score
+        description: Average review score associated with the order.
+      - name: review_count
+        description: Number of reviews associated with the order.
+
     data_tests:
       - unique:
           arguments:
@@ -65,7 +153,33 @@ models:
           column_name: customer_id
 
   - name: fct_order_items
-    description: "Order item fact table"
+    description: >
+      Order item fact table with one row per order item.
+      Contains product, seller, customer, and item-level sales information.
+    columns:
+      - name: order_id
+        description: Identifier of the order containing the item.
+      - name: order_item_id
+        description: Sequential item number within an order.
+      - name: product_id
+        description: Identifier of the purchased product.
+      - name: seller_id
+        description: Identifier of the seller fulfilling the item.
+      - name: customer_id
+        description: Customer who placed the order.
+      - name: shipping_limit_date
+        description: Seller shipping deadline for the item.
+      - name: order_purchase_timestamp
+        description: Timestamp when the order was placed.
+      - name: order_status
+        description: Status of the parent order.
+      - name: price
+        description: Product price before freight.
+      - name: freight_value
+        description: Freight charge for the item.
+      - name: total_item_value
+        description: Product price plus freight charge.
+
     data_tests:
       - not_null:
           arguments:

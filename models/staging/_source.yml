@@ -2,17 +2,35 @@ version: 2
 
 sources:
   - name: olist
-    description: "Raw Olist e-commerce data ingested using Python and DuckDB."
-
+    description: >
+      Raw Brazilian e-commerce dataset from Olist,
+      ingested from CSV files into DuckDB using Python.
     schema: raw
 
     tables:
       - name: customers
+        description: "Raw customer records and customer identifiers."
+
       - name: geolocation
+        description: "Postal code prefixes mapped to geographic coordinates."
+
       - name: order_items
+        description: "Individual products and seller details within each order."
+
       - name: order_payments
+        description: "Payment transactions and installment information for orders."
+
       - name: order_reviews
+        description: "Customer reviews, scores, and review timestamps."
+
       - name: orders
+        description: "Order records, statuses, and lifecycle timestamps."
+
       - name: products
+        description: "Product categories, attributes, and physical dimensions."
+
       - name: product_category_name_translation
+        description: "Mapping of Portuguese product categories to English."
+
       - name: sellers
+        description: "Seller identifiers and geographic information."
