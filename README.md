@@ -69,9 +69,42 @@ Implemented:
 
 Total: approximately 1.56 million rows across 9 datasets.
 
+### Week 2 — dbt Transformations & Dimensional Modeling
+
+**Status: In Progress**
+
+Implemented:
+- Initialized dbt Core with DuckDB adapter.
+- Configured dbt model layers and materializations.
+- Defined source references for raw datasets.
+- Built staging and intermediate transformation models.
+- Developed analytical mart models.
+- Implemented `fct_order_items` fact table.
+- Applied SQL transformations, joins, and derived business metrics.
+
+**Fact Table: `fct_order_items`**
+
+| Metric | Result |
+|---|---:|
+| Total rows | 112,650 |
+| Unique order items | 112,650 |
+| Duplicate records | 0 |
+| NULL order IDs | 0 |
+| NULL order item IDs | 0 |
+| NULL product IDs | 0 |
+| NULL seller IDs | 0 |
+| Calculation errors | 0 |
+
+**Data Quality Checks:**
+- Row count consistency against the raw dataset.
+- Composite key uniqueness (`order_id` + `order_item_id`).
+- NULL checks on key identifier columns.
+- Transaction value calculation validation.
+
 ### Upcoming Milestones
 
-- [ ] Week 2 — dbt transformations and dimensional modeling
+- [x] Week 1 — Data ingestion
+- [x] Week 2 — dbt transformations and dimensional modeling
 - [ ] Week 3 — Data orchestration and data quality
 - [ ] Week 4 — Optimization, documentation, and final showcase
 
