@@ -1,0 +1,96 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Customer dimension table"
+    data_tests:
+      - unique:
+          arguments:
+            column_name: customer_id
+      - not_null:
+          arguments:
+            column_name: customer_id
+
+  - name: dim_products
+    description: "Product dimension table"
+    data_tests:
+      - unique:
+          arguments:
+            column_name: product_id
+      - not_null:
+          arguments:
+            column_name: product_id
+      - not_null:
+          arguments:
+            column_name: product_category_name_english
+
+  - name: dim_sellers
+    description: "Seller dimension table"
+    data_tests:
+      - unique:
+          arguments:
+            column_name: seller_id
+      - not_null:
+          arguments:
+            column_name: seller_id
+
+  - name: fct_orders
+    description: "Order fact table"
+    data_tests:
+      - unique:
+          arguments:
+            column_name: order_id
+      - not_null:
+          arguments:
+            column_name: order_id
+      - not_null:
+          arguments:
+            column_name: customer_id
+      - accepted_values:
+          arguments:
+            column_name: order_status
+            values:
+              - delivered
+              - shipped
+              - canceled
+              - unavailable
+              - invoiced
+              - processing
+              - created
+              - approved
+      - relationships:
+          arguments:
+            to: ref('dim_customers')
+            field: customer_id
+          column_name: customer_id
+
+  - name: fct_order_items
+    description: "Order item fact table"
+    data_tests:
+      - not_null:
+          arguments:
+            column_name: order_id
+      - not_null:
+          arguments:
+            column_name: order_item_id
+      - not_null:
+          arguments:
+            column_name: product_id
+      - not_null:
+          arguments:
+            column_name: seller_id
+      - relationships:
+          arguments:
+            to: ref('dim_products')
+            field: product_id
+          column_name: product_id
+      - relationships:
+          arguments:
+            to: ref('dim_sellers')
+            field: seller_id
+          column_name: seller_id
+      - relationships:
+          arguments:
+            to: ref('dim_customers')
+            field: customer_id
+          column_name: customer_id
