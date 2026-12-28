@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+.venv-airflow/
 
 # Environment
 .env
@@ -17,3 +18,9 @@ data/warehouse/*.wal
 target/
 dbt_packages/
 logs/
+
+# Airflow local metadata and logs
+.airflow/
+
+#macOS
+.DS_Store

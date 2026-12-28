@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_DIR / "data" / "raw"
-DB_PATH = PROJECT_DIR  / "ecommerce.duckdb"
+DB_PATH = PROJECT_DIR / "data" / "warehouse" / "ecommerce.duckdb"
 
 logging.basicConfig(
     level = logging.INFO,
